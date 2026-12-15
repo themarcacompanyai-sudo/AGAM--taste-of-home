@@ -1,10 +1,17 @@
-import { tx, catalog, env, hosted } from "../lib/db.js";
+import {
+  tx,
+  catalog,
+  env,
+  readOnly,
+  siteOrigin as origin,
+  publicCatalog,
+} from "../lib/db.js";
 import { auth, limit, upload } from "../lib/auth.js";
 import { submit, records, update, save } from "../lib/workflows.js";
-import { quotation } from "../lib/pdf.js";
+
 import { check } from "../public/model.js";
 import { documentPage } from "../lib/seo.js";
-const origin = new URL(env.SITE_URL || "http://localhost:3000").origin;
+
 async function body(req, raw) {
   if (req.body !== undefined) return req.body;
   const chunks = [];
@@ -53,7 +60,7 @@ export default async function handler(req, res) {
         res.writeHead(301, { Location: destination + url.search });
         return res.end();
       }
-      const db = path.startsWith("/admin") ? null : await tx((q) => catalog(q));
+      const db = path.startsWith("/admin") ? null : await publicCatalog();
       return send(
         await documentPage(url, origin, db, res),
         path === "/sitemap.xml"
@@ -63,7 +70,14 @@ export default async function handler(req, res) {
     }
     if (action === "catalog") {
       res.setHeader("Cache-Control", "public,max-age=0,must-revalidate");
-      return send(await tx((q) => catalog(q)));
+      return send(await publicCatalog());
+    }
+    if (readOnly) {
+      res.statusCode = 503;
+      return send({
+        error:
+          "Online ordering and administration are temporarily unavailable. Please try again later.",
+      });
     }
     const read = ["admin", "pdf"].includes(action);
     if (!read)
@@ -95,6 +109,7 @@ export default async function handler(req, res) {
       case "upload":
         return send(await upload(b));
       case "pdf":
+        const { quotation } = await import("../lib/pdf.js");
         res.setHeader(
           "Content-Disposition",
           'attachment; filename="AGAM-quotation.pdf"',

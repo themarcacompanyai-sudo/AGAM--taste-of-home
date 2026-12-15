@@ -41,3 +41,7 @@ Deploy first to staging. Check page rewrites, direct food links, the catalogue e
 ## SEO, storytelling and responsive testing
 
 See the [implementation report and screenshots](reports/README.md) for editor instructions, validation results and launch requirements.
+
+## Hosted configuration fallback
+
+When production configuration is incomplete the storefront uses a read-only snapshot of the unpriced seed menu. Admin and submission APIs return 503 until all five hosting variables are set, with an HTTPS SITE_URL. A failed database read also falls back to the browse-only menu. No submissions are stored in temporary serverless files. After editing the SQL seed, run `node scripts/preview.js` to regenerate the snapshot. Verify the configuration fallback with `node tests/hosted.mjs`. Confirm that /api/catalog no longer returns readOnly after configuring Supabase and redeploying.

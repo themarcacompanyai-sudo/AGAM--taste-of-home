@@ -75,6 +75,18 @@ function shell(body) {
     else body = guide + body;
   }
 
+  if (
+    db.readOnly &&
+    (path === "/order-food" ||
+      path.startsWith("/menu/") ||
+      path.startsWith("/food/") ||
+      path.startsWith("/catering") ||
+      path === "/takeaway" ||
+      path === "/delivery")
+  )
+    body =
+      '<div role="status" class="service-notice">Browse the menu below. Online orders and catering requests are temporarily unavailable.</div>' +
+      body;
   main.innerHTML = `<header class="${path === "/" ? "home" : ""}"><a href="/" class="logo"><img src="/assets/logo.png" alt="AGAM Taste of Home"></a><nav>${Object.entries(
     {
       "/": "Home",
@@ -388,6 +400,10 @@ function totals(v) {
   );
 }
 function checkout() {
+  if (db.readOnly)
+    return shell(
+      section("Online requests are paused", link(menu, "Browse menu")),
+    );
   const isCart = path === "/cart",
     ship = cart.kind === "delivery",
     chosen = foods.filter((f) => cart.items[f.id]);

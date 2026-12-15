@@ -1,4 +1,6 @@
 {
-  "functions": { "api/index.js": { "includeFiles": "public/**" } },
+  "functions": {
+    "api/index.js": { "includeFiles": "{public/**,lib/seed-menu.json}" }
+  },
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
 }

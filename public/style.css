@@ -1186,3 +1186,9 @@ textarea {
     max-height: calc(100dvh - 76px);
   }
 }
+.service-notice {
+  background: #fff2cf;
+  color: #64143e;
+  padding: 14px var(--pad);
+  text-align: center;
+}

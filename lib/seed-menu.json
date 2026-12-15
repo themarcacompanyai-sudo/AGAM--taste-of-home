@@ -1,0 +1,1343 @@
+{
+  "categories": [
+    {
+      "id": "breakfast",
+      "slug": "breakfast",
+      "name": "Breakfast & Tiffin",
+      "image": "/assets/agam-idli-breakfast.webp",
+      "position": 0,
+      "active": true,
+      "featured": true
+    },
+    {
+      "id": "lunch",
+      "slug": "lunch",
+      "name": "Traditional South Indian Lunch",
+      "image": "/assets/agam-south-indian-lunch-thali.webp",
+      "position": 1,
+      "active": true,
+      "featured": true
+    },
+    {
+      "id": "snacks",
+      "slug": "snacks",
+      "name": "Snacks, Chat Items & Beverages",
+      "image": "/assets/agam-vada-filter-coffee.webp",
+      "position": 2,
+      "active": true,
+      "featured": true
+    },
+    {
+      "id": "dinner",
+      "slug": "dinner",
+      "name": "South Indian Dinner",
+      "image": "/assets/agam-masala-dosa.webp",
+      "position": 3,
+      "active": true,
+      "featured": true
+    }
+  ],
+  "foods": [
+    [
+      "adai-avial",
+      "Adai Avial",
+      "Pongal & other tiffin",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "adai-dosa",
+      "Adai Dosa",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "adhirasam",
+      "Adhirasam",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "akkaravadisal",
+      "Akkaravadisal",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "aloo-masala",
+      "Aloo Masala",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "appalam",
+      "Appalam",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "appam",
+      "Appam",
+      "Tiffin varieties",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "arachuvitta-sambar",
+      "Arachuvitta Sambar",
+      "Sambar / Kuzhambu",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "avial",
+      "Avial",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "badam-halwa",
+      "Badam Halwa",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "badam-milk",
+      "Badam Milk",
+      "Beverages",
+      [
+        "breakfast",
+        "snacks"
+      ]
+    ],
+    [
+      "banana-chips",
+      "Banana Chips",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "beans-paruppu-usili",
+      "Beans Paruppu Usili",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "beans-poriyal",
+      "Beans Poriyal",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "beetroot-poriyal",
+      "Beetroot Poriyal",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "bhel-puri",
+      "Bhel Puri",
+      "Chat items",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "bisibelabath",
+      "Bisibelabath",
+      "Rice varieties",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "boondi-laddu",
+      "Boondi Laddu",
+      "Sweet snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "bread-bajji",
+      "Bread Bajji",
+      "Chat items",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "bread-halwa",
+      "Bread Halwa",
+      "Desserts",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "brinjal-fry",
+      "Brinjal Fry",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "cabbage-poriyal",
+      "Cabbage Poriyal",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "carrot-beans-poriyal",
+      "Carrot Beans Poriyal",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "carrot-halwa",
+      "Carrot Halwa",
+      "Desserts",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "channa-masala",
+      "Channa Masala",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "chapati",
+      "Chapati",
+      "Indian breads",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "chapati-kurma",
+      "Chapati Kurma",
+      "Pongal & other tiffin",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "chow-chow-kootu",
+      "Chow Chow Kootu",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "coconut-chutney",
+      "Coconut Chutney",
+      "Breakfast accompaniments",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "coconut-milk-stew",
+      "Coconut Milk Stew",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "coconut-rice",
+      "Coconut Rice",
+      "Rice varieties",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "coriander-chutney",
+      "Coriander Chutney",
+      "Breakfast accompaniments",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "curd-rice",
+      "Curd Rice",
+      "Rice varieties",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "curry-leaves-rice",
+      "Curry Leaves Rice",
+      "Rice varieties",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "elaneer-payasam",
+      "Elaneer Payasam",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "filter-coffee",
+      "Filter Coffee",
+      "Beverages",
+      [
+        "breakfast",
+        "snacks"
+      ]
+    ],
+    [
+      "fresh-fruit-juice",
+      "Fresh Fruit Juice",
+      "Beverages",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "fresh-juice",
+      "Fresh Juice",
+      "Beverages",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "fruit-salad",
+      "Fruit Salad",
+      "Desserts",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "garlic-rasam",
+      "Garlic Rasam",
+      "Rasam",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "ghee",
+      "Ghee",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "ghee-dosa",
+      "Ghee Dosa",
+      "Tiffin varieties",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "ghee-rice",
+      "Ghee Rice",
+      "Rice varieties",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "ghee-roast",
+      "Ghee Roast",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "gulab-jamun",
+      "Gulab Jamun",
+      "Sweets and desserts",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "ice-cream",
+      "Ice Cream",
+      "Desserts",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "idiyappam",
+      "Idiyappam",
+      "Pongal & other tiffin",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "idli",
+      "Idli",
+      "Idli varieties",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "jangiri",
+      "Jangiri",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "kadai-paneer",
+      "Kadai Paneer",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "kal-dosa",
+      "Kal Dosa",
+      "Dosa varieties",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "kanchipuram-idli",
+      "Kanchipuram Idli",
+      "Idli varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "kara-kozhukattai",
+      "Kara Kozhukattai",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "kara-kuzhambu",
+      "Kara Kuzhambu",
+      "Sambar / Kuzhambu",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "keerai-masiyal",
+      "Keerai Masiyal",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "keerai-vada",
+      "Keerai Vada",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "kesari",
+      "Kesari",
+      "Vada and sweets",
+      [
+        "breakfast",
+        "lunch"
+      ]
+    ],
+    [
+      "kosumalli",
+      "Kosumalli",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "kovakkai-fry",
+      "Kovakkai Fry",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "kozhukattai",
+      "Kozhukattai",
+      "Sweet snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "kuzhi-paniyaram",
+      "Kuzhi Paniyaram",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "ladies-finger-fry",
+      "Ladies Finger Fry",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "lemon-juice",
+      "Lemon Juice",
+      "Beverages",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "lemon-rice",
+      "Lemon Rice",
+      "Rice varieties",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "mangalore-bonda",
+      "Mangalore Bonda",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "masala-dosa",
+      "Masala Dosa",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "masala-puri",
+      "Masala Puri",
+      "Chat items",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "masala-tea",
+      "Masala Tea",
+      "Beverages",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "masala-vada",
+      "Masala Vada",
+      "Vada and sweets",
+      [
+        "breakfast",
+        "snacks"
+      ]
+    ],
+    [
+      "medhu-vada",
+      "Medhu Vada",
+      "Vada and sweets",
+      [
+        "breakfast",
+        "snacks"
+      ]
+    ],
+    [
+      "mini-idli",
+      "Mini Idli",
+      "Idli varieties",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "mini-samosa",
+      "Mini Samosa",
+      "Chat items",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "mint-chutney",
+      "Mint Chutney",
+      "Breakfast accompaniments",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "mint-rice",
+      "Mint Rice",
+      "Rice varieties",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "mixed-vegetable-curry",
+      "Mixed Vegetable Curry",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "mor-kuzhambu",
+      "Mor Kuzhambu",
+      "Sambar / Kuzhambu",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "murukku",
+      "Murukku",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "mushroom-biryani",
+      "Mushroom Biryani",
+      "Rice varieties",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "mushroom-masala",
+      "Mushroom Masala",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "mysore-bonda",
+      "Mysore Bonda",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "mysore-masala-dosa",
+      "Mysore Masala Dosa",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "mysore-pak",
+      "Mysore Pak",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "mysore-rasam",
+      "Mysore Rasam",
+      "Rasam",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "navaratna-kurma",
+      "Navaratna Kurma",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "onion-chutney",
+      "Onion Chutney",
+      "Breakfast accompaniments",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "onion-dosa",
+      "Onion Dosa",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "onion-pakoda",
+      "Onion Pakoda",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "onion-uthappam",
+      "Onion Uthappam",
+      "Tiffin varieties",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "paal-payasam",
+      "Paal Payasam",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "paneer-butter-masala",
+      "Paneer Butter Masala",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "paneer-pulao",
+      "Paneer Pulao",
+      "Rice varieties",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "pani-puri",
+      "Pani Puri",
+      "Chat items",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "paruppu-kuzhambu",
+      "Paruppu Kuzhambu",
+      "Sambar / Kuzhambu",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "paruppu-payasam",
+      "Paruppu Payasam",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "paruppu-podi",
+      "Paruppu Podi",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "paruppu-vada",
+      "Paruppu Vada",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "pav-bhaji",
+      "Pav Bhaji",
+      "Chat items",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "payasam",
+      "Payasam",
+      "Desserts",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "pepper-rasam",
+      "Pepper Rasam",
+      "Rasam",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "pesarattu",
+      "Pesarattu",
+      "Pongal & other tiffin",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "phulka",
+      "Phulka",
+      "Indian breads",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "pickle",
+      "Pickle",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "pidi-kozhukattai",
+      "Pidi Kozhukattai",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "pineapple-kesari",
+      "Pineapple Kesari",
+      "Sweet snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "pitlai",
+      "Pitlai",
+      "Sambar / Kuzhambu",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "plain-dosa",
+      "Plain Dosa",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "podi-dosa",
+      "Podi Dosa",
+      "Dosa varieties",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "podi-idli",
+      "Podi Idli",
+      "Idli varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "poli",
+      "Poli",
+      "Sweet snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "poondu-kuzhambu",
+      "Poondu Kuzhambu",
+      "Sambar / Kuzhambu",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "poori-masala",
+      "Poori Masala",
+      "Pongal & other tiffin",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "potato-bajji",
+      "Potato Bajji",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "potato-peas-masala",
+      "Potato Peas Masala",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "potato-roast",
+      "Potato Roast",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "puliyodharai",
+      "Puliyodharai",
+      "Rice varieties",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "puttu-kadala-curry",
+      "Puttu Kadala Curry",
+      "Tiffin varieties",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "rasmalai",
+      "Rasmalai",
+      "Desserts",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "rava-dosa",
+      "Rava Dosa",
+      "Dosa varieties",
+      [
+        "breakfast",
+        "dinner"
+      ]
+    ],
+    [
+      "rava-idli",
+      "Rava Idli",
+      "Idli varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "rava-kesari",
+      "Rava Kesari",
+      "Sweet snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "rava-kichadi",
+      "Rava Kichadi",
+      "Pongal & other tiffin",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "raw-banana-fry",
+      "Raw Banana Fry",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "ribbon-pakoda",
+      "Ribbon Pakoda",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "rose-milk",
+      "Rose Milk",
+      "Beverages",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "sambar-idli",
+      "Sambar Idli",
+      "Idli varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "seedai",
+      "Seedai",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "semiya-payasam",
+      "Semiya Payasam",
+      "Sweets and desserts",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "set-dosa",
+      "Set Dosa",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "steamed-rice",
+      "Steamed Rice",
+      "Rice varieties",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "stuffed-paratha",
+      "Stuffed Paratha",
+      "Indian breads",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "sukku-coffee",
+      "Sukku Coffee",
+      "Beverages",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "sundal",
+      "Sundal",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "suyyam",
+      "Suyyam",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "sweet-kozhukattai",
+      "Sweet Kozhukattai",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "sweet-paniyaram",
+      "Sweet Paniyaram",
+      "Sweet snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "sweet-pongal",
+      "Sweet Pongal",
+      "Vada and sweets",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "tea",
+      "Tea",
+      "Beverages",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "thattai",
+      "Thattai",
+      "Traditional Tamil snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "thatte-idli",
+      "Thatte Idli",
+      "Idli varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "thayir-pachadi",
+      "Thayir Pachadi",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "tiffin-sambar",
+      "Tiffin Sambar",
+      "Breakfast accompaniments",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "tomato-chutney",
+      "Tomato Chutney",
+      "Breakfast accompaniments",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "tomato-rasam",
+      "Tomato Rasam",
+      "Rasam",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "tomato-rice",
+      "Tomato Rice",
+      "Rice varieties",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "vada",
+      "Vada",
+      "Vada and sweets",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "vadam",
+      "Vadam",
+      "Special accompaniments",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "vatha-kuzhambu",
+      "Vatha Kuzhambu",
+      "Sambar / Kuzhambu",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "vazhaipoo-vada",
+      "Vazhaipoo Vada",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "vegetable-bajji",
+      "Vegetable Bajji",
+      "Traditional snacks",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "vegetable-biryani",
+      "Vegetable Biryani",
+      "Rice varieties",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "vegetable-cutlet",
+      "Vegetable Cutlet",
+      "Chat items",
+      [
+        "snacks"
+      ]
+    ],
+    [
+      "vegetable-kichadi",
+      "Vegetable Kichadi",
+      "Pongal & other tiffin",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "vegetable-kootu",
+      "Vegetable Kootu",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ],
+    [
+      "vegetable-kurma",
+      "Vegetable Kurma",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "vegetable-pulao",
+      "Vegetable Pulao",
+      "Rice varieties",
+      [
+        "lunch",
+        "dinner"
+      ]
+    ],
+    [
+      "vegetable-uthappam",
+      "Vegetable Uthappam",
+      "Pongal & other tiffin",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "ven-pongal",
+      "Ven Pongal",
+      "Pongal & other tiffin",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "vendhaya-dosa",
+      "Vendhaya Dosa",
+      "Dosa varieties",
+      [
+        "breakfast"
+      ]
+    ],
+    [
+      "white-kurma",
+      "White Kurma",
+      "Gravies and side dishes",
+      [
+        "dinner"
+      ]
+    ],
+    [
+      "yam-fry",
+      "Yam Fry",
+      "Poriyal and vegetable dishes",
+      [
+        "lunch"
+      ]
+    ]
+  ]
+}
