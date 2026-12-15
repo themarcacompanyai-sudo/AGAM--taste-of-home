@@ -8,7 +8,8 @@
     "test": "node tests/business.test.js",
     "test:browser": "node tests/browser.mjs",
     "test:seo": "node tests/seo.mjs",
-    "test:layouts": "node tests/browser.mjs --matrix"
+    "test:layouts": "node tests/browser.mjs --matrix",
+    "build": "node scripts/build.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
