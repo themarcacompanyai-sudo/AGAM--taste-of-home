@@ -1,7 +1,15 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
-  "functions": { "api/index.js": { "includeFiles": "{public/**,lib/**}" } },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "functions": { "api/agam.js": { "includeFiles": "{public/**,lib/**}" } },
+  "routes": [
+    { "src": "/index.html", "status": 301, "headers": { "Location": "/" } },
+    { "handle": "filesystem" },
+    {
+      "src": "/((?:food/|menu/|catering/)?[a-z0-9-]+)",
+      "dest": "/$1.html",
+      "check": true
+    },
+    { "src": "/(.*)", "dest": "/api/agam" }
+  ]
 }

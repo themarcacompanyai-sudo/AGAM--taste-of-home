@@ -10,7 +10,7 @@ for (const name of [
   delete process.env[name];
 process.env.VERCEL = "1";
 process.env.VERCEL_PROJECT_PRODUCTION_URL = "agam-taste-of-home.vercel.app";
-const { default: handler } = await import("../api/index.js");
+const { default: handler } = await import("../api/agam.js");
 const server = http.createServer(handler);
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 try {

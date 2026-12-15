@@ -3,15 +3,15 @@ import { dirname } from "node:path";
 import { pages } from "../public/pages.js";
 import { documentPage } from "../lib/seo.js";
 process.env.NODE_ENV = "production";
-const { readOnly, publicCatalog, siteOrigin } = await import("../lib/db.js");
+const { publicCatalog, siteOrigin } = await import("../lib/db.js");
 const output = "dist";
-await rm(output,{recursive:true,force:true});
+await rm(output, { recursive: true, force: true });
 await cp("public", output, {
   recursive: true,
   filter: (path) => !path.startsWith("public/uploads"),
 });
-if (readOnly) {
-  const db = await publicCatalog();
+const db = await publicCatalog();
+if (db.readOnly) {
   for (const path of [
     ...Object.keys(pages(db)),
     "/cart",

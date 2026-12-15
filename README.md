@@ -28,7 +28,7 @@ The storefront uses JavaScript modules and CSS served by Node 22. The API uses P
 
 ## Vercel
 
-Import the repository as an Other project using Node 22, npm ci, npm run build and dist as the static directory. Keep api/index.js and vercel.json at the repository root. Set SITE_URL to the exact HTTPS origin without a path and set all four database and Supabase variables above. Each preview origin needs a matching SITE_URL. Leave payment and WhatsApp variables blank. The interfaces in lib/integrations.js deliberately do not send messages or initiate payments.
+Import the repository as an Other project using Node 22, npm ci, npm run build and dist as the static directory. Keep api/agam.js and vercel.json at the repository root. Set SITE_URL to the exact HTTPS origin without a path and set all four database and Supabase variables above. Each preview origin needs a matching SITE_URL. Leave payment and WhatsApp variables blank. The interfaces in lib/integrations.js deliberately do not send messages or initiate payments.
 
 Deploy first to staging. Check page rewrites, direct food links, the catalogue endpoint, protected admin access, upload permissions, PDF output, HTTPS cookies, origin checks, request throttling, database backups and recovery. Test with approved prices and confirm business hours, service areas, tax and food labels with the owner. Set retention and privacy procedures for customer records. Admin reports currently load all requests, so plan pagination before large volumes. The local test suite does not verify hosted services or deployment.
 
