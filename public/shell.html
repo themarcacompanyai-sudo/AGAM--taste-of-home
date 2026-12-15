@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AGAM — PAGE_TITLE</title>
+    <meta
+      name="description"
+      content="South Indian food and traditional catering in Perumbakkam, Chennai. Explore AGAM's menu and plan your celebration."
+    />
+    <meta name="robots" content="INDEXING" />
+    <meta property="og:title" content="AGAM — PAGE_TITLE" />
+    <meta property="og:url" content="CANONICAL" />
+    <link rel="canonical" href="CANONICAL" />
+    <link rel="stylesheet" href="/style.css?v=brand3" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FoodEstablishment",
+        "name": "AGAM – Taste of Home",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Perumbakkam, Chennai",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="loading">
+        <img
+          src="/assets/logo.png"
+          alt="AGAM Taste of Home" width="1032" height="520"
+          fetchpriority="high"
+        />Preparing the menu…
+      </div>
+    </main>
+    <div id="intro" hidden>
+      <video muted playsinline aria-label="AGAM logo animation"></video
+      ><progress value="0" aria-label="Intro progress"></progress>
+      <button id="skip">Skip intro →</button>
+    </div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/intro.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

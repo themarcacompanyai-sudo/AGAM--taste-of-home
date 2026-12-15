@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGAM – Taste of Home</title>
+  <style>
+    body { margin:0; color:#64143e; background:radial-gradient(white,#fff9ef); }
+    main { min-height:100vh; min-height:100dvh; display:grid; place-content:center; justify-items:center; text-align:center; }
+    img { width:min(76vw,400px); mix-blend-mode:multiply; }
+    p { letter-spacing:.16em; font: 600 12px/1.6 system-ui; text-transform:uppercase; }
+    button { cursor:pointer; padding:12px 22px; font: 500 15px system-ui; border-radius:30px; background:#64143e; color:white; border:1px solid #ffffff80; }
+    #intro { position:fixed; inset:0; background:white; transition:opacity .35s; }
+    #intro.done { opacity:0; pointer-events:none; }
+    video { width:100%; height:100%; object-fit:contain; display:block; }
+    #skip { position:absolute; right:6%; bottom:max(5%,env(safe-area-inset-bottom)); background:#3a0925df; }
+    progress { position:absolute; bottom:0; left:0; width:100%; height:4px; border:none; appearance:none; background:#d4a01733; }
+    progress::-webkit-progress-bar { background:transparent; }
+    progress::-webkit-progress-value { background:#d4a017; }
+    progress::-moz-progress-bar { background:#d4a017; }
+    @media (prefers-reduced-motion:reduce) { #intro { transition:none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="public/assets/logo.png" alt="AGAM – Taste of Home">
+    <p>Perumbakkam · Chennai</p>
+    <button id="replay" hidden>Replay intro</button>
+  </main>
+  <div id="intro" hidden>
+    <video muted playsinline aria-label="AGAM logo animation"></video>
+    <progress value="0" aria-label="Intro progress"></progress>
+    <button id="skip">Skip intro →</button>
+  </div>
+  <script>
+    const intro = document.querySelector('#intro');
+    const video = intro.querySelector('video');
+    const progress = intro.querySelector('progress');
+    const main = document.querySelector('main');
+    const replay = document.querySelector('#replay');
+    const skip = document.querySelector('#skip');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let timeout, fade;
+
+    function finish() {
+      if (!main.inert) return;
+      clearTimeout(timeout);
+      video.pause();
+      intro.classList.add('done');
+      intro.inert = true;
+      main.inert = false;
+      fade = setTimeout(() => intro.hidden = true, 360);
+    }
+
+    function playIntro() {
+      clearTimeout(fade);
+      const ratio = innerWidth / innerHeight;
+      const format = ratio > 1.33 ? '16x9' : ratio < .75 ? '9x16' : '1x1';
+      video.src = 'public/assets/' + format + '.mp4';
+      video.muted = true;
+      progress.value = 0;
+      main.inert = true;
+      intro.inert = intro.hidden = false;
+      intro.classList.remove('done');
+      timeout = setTimeout(finish, 11000);
+      video.play().catch(finish);
+    }
+
+    video.ontimeupdate = () => progress.value = video.currentTime / video.duration || 0;
+    video.onended = video.onerror = skip.onclick = finish;
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') finish();
+    });
+    replay.hidden = false;
+    replay.onclick = playIntro;
+    if (!reduced.matches) playIntro();
+  </script>
+</body>
+</html>

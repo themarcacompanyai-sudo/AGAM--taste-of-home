@@ -1,0 +1,6 @@
+.data
+.env*
+public/uploads
+tests
+loader.html
+reports
