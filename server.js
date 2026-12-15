@@ -1,8 +1,8 @@
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import handler from "./api/agam.js";
-import { tx } from "./lib/db.js";
-await tx((q) => q("select 1"));
+import { tx, readOnly } from "./lib/db.js";
+if (!readOnly) await tx((q) => q("select 1"));
 http
   .createServer(async (req, res) => {
     const p = new URL(req.url, "http://localhost").pathname;
