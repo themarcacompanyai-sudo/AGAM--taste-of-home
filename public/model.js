@@ -3,23 +3,29 @@ export const defaults = {
   seo: {},
   faq: {},
   content: {
+    eyebrow: "Perumbakkam · Chennai",
     headline: "Every Meal Has a Taste of Home.",
     subtitle:
       "Authentic South Indian flavours, thoughtfully prepared for your everyday moments and special celebrations.",
     hero: "/assets/agam-food-celebration-thali.webp",
     orderButton: "Order Food",
-    cateringButton: "Book Catering",
+    cateringButton: "Explore Catering",
     cateringTitle: "Make Every Celebration Taste Special.",
     banner: "/assets/agam-masala-dosa.webp",
     storyTitle: "The Taste of Tradition, Made with Love.",
     story:
       "From the first idli of the morning to a banana leaf feast shared with family, AGAM brings the flavours of South Indian home cooking to Perumbakkam.",
     takeawayText: "Freshly prepared. Ready when you are.",
-    deliveryText: "Authentic flavours delivered to your doorstep.",
     cateringText: "Traditional food experiences for every celebration.",
     takeawayImage: "/assets/agam-idli-breakfast.webp",
-    deliveryImage: "/assets/agam-masala-dosa.webp",
     cateringImage: "/assets/agam-food-celebration-thali.webp",
+  },
+  visual: {
+    enable3d: true,
+    animations: true,
+    reducedEffects: false,
+    heroMode: "photo",
+    platterModel: "",
   },
   settings: {
     address: "Perumbakkam, Chennai, Tamil Nadu",
@@ -40,14 +46,12 @@ export const fees = [
 export const models = ["custom", "person", "batch", "package"];
 export const states = {
   food: [
-    "Pending confirmation",
+    "Pending Confirmation",
     "Confirmed",
     "Preparing",
-    "Ready for pickup",
-    "Out for delivery",
+    "Ready for Pickup",
     "Completed",
     "Cancelled",
-    "Rejected",
   ],
   catering: [
     "Pending Review",
@@ -60,6 +64,40 @@ export const states = {
     "Rejected",
   ],
 };
+// Statuses kept only so historical records (including retired delivery orders) still display.
+export const legacyStates = ["Out for delivery", "Rejected"];
+export const collectionKinds = [
+  "Pongal special",
+  "Festival menu",
+  "Weekend special",
+  "Special occasion",
+  "Seasonal collection",
+];
+export const roles = {
+  owner: "Owner",
+  admin: "Admin",
+  menu_manager: "Menu manager",
+  order_manager: "Order manager",
+  catering_manager: "Catering manager",
+  content_manager: "Content manager",
+};
+// Permission each editable table needs. The server enforces this; the admin UI only mirrors it.
+export const tablePermission = {
+  foods: "menu",
+  categories: "menu",
+  pricing: "pricing",
+  events: "content",
+  collections: "content",
+  content: "content",
+  visual: "content",
+  faq: "content",
+  seo: "seo",
+  settings: "settings",
+  staff: "staff",
+};
+export const can = (actor, permission) =>
+  !!actor?.permissions &&
+  (actor.permissions.includes("*") || actor.permissions.includes(permission));
 export const types = [
   "Wedding",
   "Engagement",
@@ -75,17 +113,22 @@ export const fields = {
     name: "required",
     description: "area",
     image: "image",
+    images: "images",
     groupName: "text",
     labels: "text",
     categories: "categories",
     takeaway: "money",
-    delivery: "money",
     prepMinutes: "integer",
+    preparation: "area",
+    position: "integer",
     enabled: "check",
     available: "check",
     featured: "check",
     special: "check",
     archived: "check",
+    seoTitle: "text",
+    seoDescription: "area",
+    alt: "text",
   },
   pricing: {
     catering: "check",
@@ -111,14 +154,6 @@ export const fields = {
     featured: "check",
     active: "check",
   },
-  areas: {
-    pin: "pin",
-    location: "required",
-    fee: "money",
-    minimum: "money",
-    minutes: "positive",
-    active: "check",
-  },
   events: {
     title: "required",
     category: "required",
@@ -131,12 +166,27 @@ export const fields = {
   },
   collections: {
     title: "required",
+    kind: collectionKinds,
     description: "area",
     image: "image",
     start: "date",
     end: "date",
     items: "items",
     active: "check",
+  },
+  visual: {
+    enable3d: "check",
+    animations: "check",
+    reducedEffects: "check",
+    heroMode: ["3d", "photo"],
+    platterModel: "model",
+  },
+  staff: {
+    email: "email",
+    name: "text",
+    role: Object.keys(roles),
+    active: "check",
+    password: "secret",
   },
   content: {
     hideStory: "check",
@@ -149,7 +199,9 @@ export const fields = {
           ? "image"
           : /story$|subtitle/.test(k)
             ? "area"
-            : "required",
+            : k === "eyebrow"
+              ? "text"
+              : "required",
       ]),
     ),
   },
@@ -168,6 +220,8 @@ export const fields = {
     mapLink: "url",
     seoTitle: "text",
     seoDescription: "area",
+    email: "text",
+    paymentNote: "area",
     open: "time",
     close: "time",
     prepMinutes: "integer",
@@ -188,15 +242,14 @@ export const money = (n) =>
 export function check(ok, msg) {
   if (!ok) throw Object.assign(new Error(msg), { safe: true });
 }
-export function slots(date, s, foods, area) {
+export function slots(date, s, foods) {
   if (!date || !s.open || !s.close || !s.slotMinutes || s.prepMinutes == null)
     return [];
   const minute = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
   const earliest =
     Date.now() +
     60000 *
-      (Math.max(s.prepMinutes, ...foods.map((f) => f.prepMinutes || 0)) +
-        (area?.minutes || 0));
+      Math.max(s.prepMinutes, ...foods.map((f) => f.prepMinutes || 0));
   const result = [];
   for (let i = minute(s.open); i < minute(s.close); i += s.slotMinutes) {
     const time =
@@ -213,18 +266,18 @@ export function calculate(cart, db, customer = {}, strict = false) {
     cat = kind === "catering",
     s = db.settings,
     g = customer.guests;
-  const area = db.areas.find((a) => a.active && a.pin === customer.pin);
+  check(cat || kind === "takeaway", "Choose takeaway or catering.");
   const lines = Object.entries(items).map(([id, qty]) => {
     const f = db.foods.find((f) => f.id === id);
     check(
       f?.available &&
         !f.archived &&
-        (cat ? f.catering : f.enabled && f[kind] > 0),
+        (cat ? f.catering : f.enabled && f.takeaway > 0),
       (f?.name || "Item") + " is unavailable. Remove it to proceed.",
     );
     let units = qty,
       capacity = null,
-      rate = f[kind];
+      rate = f.takeaway;
     if (cat) {
       check(
         qty === 1 && Number.isInteger(g) && g >= 1 && g <= 100000,
@@ -253,36 +306,25 @@ export function calculate(cart, db, customer = {}, strict = false) {
     };
   });
   const subtotal = lines.reduce((n, l) => n + (l.total || 0), 0);
-  if (strict && !cat) {
-    if (kind === "delivery") {
-      check(area, "Delivery is unavailable for this PIN code.");
-      check(
-        subtotal >= area.minimum,
-        "Minimum order is " + money(area.minimum),
-      );
-    }
+  if (strict && !cat)
     check(
       slots(
         customer.date,
         s,
         db.foods.filter((f) => items[f.id]),
-        kind === "delivery" ? area : null,
       ).includes(customer.time),
-      "Choose a valid available slot.",
+      "Choose a valid available pickup slot.",
     );
-  }
   const extras = cat
     ? Object.fromEntries(fees.map((k) => [k, s[k] || 0]))
-    : kind === "delivery"
-      ? { delivery: area?.fee ?? null }
-      : {};
+    : {};
   const base =
     subtotal +
     Object.entries(extras).reduce(
       (n, [k, v]) => n + (k === "discount" ? -v : v || 0),
       0,
     );
-  const review = lines.some((l) => l.total == null) || extras.delivery === null;
+  const review = lines.some((l) => l.total == null);
   check(
     Number.isSafeInteger(base) && base < 9e12,
     "Amount exceeds the supported range.",
@@ -299,3 +341,20 @@ export function calculate(cart, db, customer = {}, strict = false) {
     total: review ? null : Math.max(0, base) + tax,
   };
 }
+// Totals for an admin quotation revision. Shared so the editor previews exactly what the server stores.
+export function revisionTotal(v) {
+  const services = (v.charges || []).reduce((n, c) => n + c.amount, 0);
+  return {
+    services,
+    total: v.food + services + v.tax - v.discount,
+  };
+}
+export const feeLabels = {
+  preparation: "Preparation",
+  transport: "Transport",
+  staff: "Service staff",
+  service: "Service charge",
+  equipment: "Equipment",
+  additional: "Other charges",
+  discount: "Discount",
+};

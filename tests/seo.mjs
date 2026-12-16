@@ -42,7 +42,7 @@ try {
       ),
     await get("/sitemap.xml"),
   );
-  assert.equal(urls.length, 178);
+  assert.equal(urls.length, 177);
   const titles = new Set(),
     descs = new Set(),
     links = new Set(),
@@ -118,10 +118,13 @@ try {
     "/checkout",
     "/catering/request",
     "/admin",
-    "/order-food?mode=delivery",
     "/order-food?mode=takeaway",
   ])
     await get(path);
+  assert.equal(
+    (await fetch(site + "/delivery", { redirect: "manual" })).status,
+    301,
+  );
   for (const path of ["/missing", "/food/none", "/menu/no"])
     assert.equal((await fetch(site + path)).status, 404);
   assert.equal(

@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculate, slots, defaults } from "../public/model.js";
+import {
+  calculate,
+  slots,
+  defaults,
+  revisionTotal,
+  can,
+  tablePermission,
+} from "../public/model.js";
 const settings = {
   ...defaults.settings,
   open: "08:00",
@@ -16,14 +23,9 @@ const f = {
   catering: true,
   model: "batch",
   price: 111,
-  delivery: 120,
   takeaway: 100,
 };
-const db = {
-  settings,
-  foods: [f],
-  areas: [{ pin: "600001", active: true, minimum: 100, fee: 20, minutes: 5 }],
-};
+const db = { settings, foods: [f] };
 const cart = { kind: "catering", items: { a: 1 } },
   date = "2099-01-01";
 function quote(guests, changes = {}, fees = {}) {
@@ -65,24 +67,41 @@ test("reject invalid capacity and unavailable dishes", () => {
   assert.throws(() => quote(20, { minGuests: 50 }));
   assert.throws(() => quote(20, { available: false }));
 });
-test("delivery gates, minimums and slot validation", () => {
-  const order = (pin, time, kind = "delivery", area = {}) =>
-    calculate(
-      { kind, items: { a: 1 } },
-      { ...db, areas: [{ ...db.areas[0], ...area }] },
-      { pin, date, time },
-      true,
-    );
+test("takeaway slots and delivery retirement", () => {
+  const order = (time, kind = "takeaway") =>
+    calculate({ kind, items: { a: 1 } }, db, { date, time }, true);
   assert.deepEqual(slots(date, settings, [f]), [
     "08:00",
     "08:30",
     "09:00",
     "09:30",
   ]);
-  assert.throws(() => order("600100", "08:00"));
-  assert.throws(() => order("600001", "08:00", "delivery", { minimum: 121 }));
-  assert.throws(() => order("600001", "10:00"));
-  assert.throws(() => order("600001", "08:05", "takeaway"));
-  assert.equal(order("600001", "08:30").total, 140);
-  assert.equal(order(null, "08:30", "takeaway").total, 100);
+  assert.throws(() => order("08:05"));
+  assert.throws(() => order("10:00"));
+  assert.equal(order("08:30").total, 100);
+  assert.throws(() => order("08:30", "delivery"), /takeaway or catering/);
+  assert.equal(order("08:30").extras.delivery, undefined);
+});
+test("quotation revision totals in paise", () => {
+  const v = {
+    food: 1000000,
+    charges: [
+      { label: "Transport", amount: 150000 },
+      { label: "Staff", amount: 250050 },
+    ],
+    tax: 70000,
+    discount: 50000,
+  };
+  assert.deepEqual(revisionTotal(v), { services: 400050, total: 1420050 });
+  assert.equal(revisionTotal({ ...v, charges: [] }).total, 1020000);
+});
+test("role permissions", () => {
+  const owner = { permissions: ["*"] },
+    menu = { permissions: ["overview", "menu", "pricing"] };
+  assert.ok(can(owner, "staff"));
+  assert.ok(can(menu, tablePermission.foods));
+  assert.ok(can(menu, tablePermission.pricing));
+  assert.ok(!can(menu, tablePermission.content));
+  assert.ok(!can(menu, "orders"));
+  assert.ok(!can(null, "menu"));
 });

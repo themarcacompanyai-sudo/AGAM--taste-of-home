@@ -5,6 +5,7 @@
   ],
   "routes": [
     {"src":"/index.html","status":301,"headers":{"Location":"/"}},
+    {"src":"/delivery","status":301,"headers":{"Location":"/takeaway"}},
     {"handle":"filesystem"},
     {"src":"/((?:food/|menu/|catering/)?[a-z0-9-]+)","dest":"/$1.html","check":true},
     {"src":"/(.*)","dest":"/api/agam.js"}

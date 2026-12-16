@@ -6,7 +6,7 @@ if (!readOnly) await tx((q) => q("select 1"));
 http
   .createServer(async (req, res) => {
     const p = new URL(req.url, "http://localhost").pathname;
-    if (/^\/(assets\/|uploads\/)?[\w-]+\.(js|css|webp|png|mp4)$/.test(p)) {
+    if (/^\/(assets\/|uploads\/|vendor\/|fonts\/)?[\w-]+\.(js|css|webp|png|mp4|woff2|glb|svg)$/.test(p)) {
       try {
         const buf = await readFile("public" + p);
         res.setHeader(
@@ -17,6 +17,9 @@ http
             webp: "image/webp",
             png: "image/png",
             mp4: "video/mp4",
+            woff2: "font/woff2",
+            glb: "model/gltf-binary",
+            svg: "image/svg+xml",
           }[p.split(".").pop()],
         );
         return res.end(buf);

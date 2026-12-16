@@ -2,15 +2,15 @@ import { illustration } from "./food-photos.js";
 export const faq = [
   [
     "What food services does AGAM Taste of Home offer?",
-    "Browse the menu for takeaway or delivery, or build a catering menu for a group. Special collections appear when the team publishes them.",
+    "AGAM offers two services: takeaway orders for pickup in Perumbakkam, and South Indian catering with a custom menu and quotation. Special collections appear when the team publishes them.",
   ],
   [
     "Does AGAM offer takeaway in Perumbakkam?",
     "Choose Takeaway, add available dishes and select a pickup slot. Wait for AGAM to confirm your request before travelling.",
   ],
   [
-    "Can I order South Indian food for delivery?",
-    "Choose Delivery and enter your PIN in the cart. Checkout shows the fee, minimum order and available times for supported areas.",
+    "How do I pay for my order?",
+    "Online payment is not taken on this website. AGAM confirms your order and the payment arrangement directly before pickup.",
   ],
   [
     "What types of food can I browse?",
@@ -52,12 +52,12 @@ export const faq = [
 const base = {
   "/": [
     "AGAM Taste of Home | South Indian Food & Catering in Perumbakkam",
-    "Explore South Indian food, takeaway, delivery and traditional catering services from AGAM Taste of Home in Perumbakkam, Chennai.",
+    "Explore South Indian food, takeaway and traditional catering services from AGAM Taste of Home in Perumbakkam, Chennai.",
     "AGAM Taste of Home",
   ],
   "/order-food": [
     "Order South Indian Food Online | AGAM Taste of Home",
-    "Browse traditional South Indian breakfast, lunch, snacks and dinner. Explore the AGAM menu and check takeaway or delivery availability.",
+    "Browse traditional South Indian breakfast, lunch, snacks and dinner. Add dishes to your cart and schedule a takeaway pickup from AGAM in Perumbakkam.",
     "Order South Indian food online",
   ],
   "/takeaway": [
@@ -68,15 +68,6 @@ const base = {
     "Explore Takeaway Menu",
     "/order-food?mode=takeaway",
     "breakfast",
-  ],
-  "/delivery": [
-    "South Indian Food Delivery in Perumbakkam | AGAM",
-    "Search the AGAM menu for breakfast, lunch and dinner. Check delivery availability, charges and time slots for your PIN.",
-    "South Indian Food Delivery in Perumbakkam",
-    "Find a favourite dish by name or filter the online menu by category and availability. Choose Delivery to see delivery prices for breakfast, tiffin, lunch, snacks and dinner.\nEnter your PIN in the cart to check service availability and delivery charges. At checkout, add your full address, check the minimum order and select an available time. Review the total and save your request reference while AGAM confirms the order.",
-    "Order Food Online",
-    "/order-food?mode=delivery",
-    "dinner",
   ],
   "/catering": [
     "South Indian Catering Services in Chennai | AGAM",
@@ -139,7 +130,7 @@ const base = {
   ],
   "/contact": [
     "Contact AGAM Taste of Home | Perumbakkam, Chennai",
-    "Find AGAM in Perumbakkam and contact the team about pickup, delivery and catering enquiries.",
+    "Find AGAM in Perumbakkam and contact the team about takeaway pickup and catering enquiries.",
     "Contact AGAM",
   ],
   "/our-story": [
@@ -177,6 +168,7 @@ export function pages(db) {
       image:
         cfg.image ||
         row.image ||
+        row.images?.[0] ||
         (path.startsWith("/food/") && illustration(row.slug)) ||
         db.categories.find((k) => k.slug === meal)?.image ||
         db.content.hero ||
@@ -193,7 +185,7 @@ export function pages(db) {
         k.name + " Menu | AGAM Perumbakkam",
         "Browse " +
           k.name +
-          " at AGAM Taste of Home. Check individual dishes for takeaway, delivery and event enquiries.",
+          " at AGAM Taste of Home. Check individual dishes for takeaway and catering enquiries.",
         k.name,
       ],
       k,
