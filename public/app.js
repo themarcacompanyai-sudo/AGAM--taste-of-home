@@ -1,3 +1,4 @@
+import { illustration } from "./food-photos.js";
 import { journey, animateJourney } from "./story.js";
 import {
   main,
@@ -261,7 +262,7 @@ const available = (f) =>
 function card(f) {
   const category = categories.find((k) => f.categories.includes(k.id)),
     price = cat ? f.price : f[cart.kind];
-  return `<article>${img(f.image || category?.image, db.seo["/food/" + f.slug]?.alt || (f.image ? f.name : "Category illustration · " + category?.name))}<small>${(cat ? f.highlight : f.featured) ? "★ Featured · " : ""}${h(category?.name)}</small><h3>${cat ? h(f.name) : link("/food/" + f.slug, f.name, "")}</h3><p>${h(f.description || f.groupName)} ${h(f.labels)}</p>
+  return `<article>${img(f.image || illustration(f.slug) || category?.image, db.seo["/food/" + f.slug]?.alt || (f.image ? f.name : "Illustration of " + f.name))}<small>${(cat ? f.highlight : f.featured) ? "★ Featured · " : ""}${h(category?.name)}</small><h3>${cat ? h(f.name) : link("/food/" + f.slug, f.name, "")}</h3><p>${h(f.description || f.groupName)} ${h(f.labels)}</p>
  ${cat ? `<p>${h(f.style)} · ${f.minGuests || 1}–${f.maxGuests || "open"} guests · ${f.model === "batch" ? "Batch of " + (f.batch || s.batch) : "Increment " + (f.increment || 1)}</p>` : ""}
  <div class="row"><b>${price == null && !cat ? "Price pending" : money(price) + (cat && price != null ? " / " + f.model : "")}</b>
  ${available(f) ? `<button data-add="${f.id}">${cat && cart.items[f.id] ? "Remove" : "Add +"}</button>` : "Unavailable"}</div>${!cat && f.catering ? link("/catering/menu?q=" + encodeURIComponent(f.name), "Select for catering →", "minor") : ""}</article>`;
@@ -281,7 +282,7 @@ function listing() {
       `
  <div class="actions">${cat ? link("/catering/request", "View selection (" + count(cart) + ")") : ["takeaway", "delivery"].map((k) => link("/order-food?mode=" + k, label(k), k === cart.kind ? "btn" : "btn light")).join("") + link("/catering/menu", "Catering →", "minor")}</div>
  <div class="filters">${input("search", "search", "Search dishes or categories", params.get("q") || "", 'id="search"')}<label>Category<select id="category"><option value="">All categories</option>${categories.map((k) => `<option value="${k.id}" ${k === selected ? "selected" : ""}>${h(k.name)}</option>`).join("")}</select></label>${select("sort", ["Featured", "Price ↑", "Price ↓"], "Featured")}<label><input type="checkbox" id="only"> Available only</label><button id="clear">Clear</button></div>
- <p>${cat ? "Unpriced selections require team review." : "Only priced and enabled dishes can be ordered. You can also enquire about catering."} Photos illustrate each category unless a dish photo is supplied.</p>
+ <p>${cat ? "Unpriced selections require team review." : "Only priced and enabled dishes can be ordered. You can also enquire about catering."} Menu images include AI-generated illustrations. Actual presentation may vary.</p>
  <div id="results"></div><div class="dock"><a href="${basket}" id="basket"></a></div>`,
       "warm",
     ),

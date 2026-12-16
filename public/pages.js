@@ -1,3 +1,4 @@
+import { illustration } from "./food-photos.js";
 export const faq = [
   [
     "What food services does AGAM Taste of Home offer?",
@@ -176,6 +177,7 @@ export function pages(db) {
       image:
         cfg.image ||
         row.image ||
+        (path.startsWith("/food/") && illustration(row.slug)) ||
         db.categories.find((k) => k.slug === meal)?.image ||
         db.content.hero ||
         "/assets/logo.png",

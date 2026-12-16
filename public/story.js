@@ -1,3 +1,4 @@
+import { illustration } from "./food-photos.js";
 import { h, img, link, $ } from "./ui.js";
 import { money } from "./model.js";
 const menu = {
@@ -91,7 +92,7 @@ export function journey(db, mode) {
  <div class="dish-frames">${items
    .map((f, n) => {
      const info = k.slug === "lunch" && lunch.find((v) => v[0] === f.groupName);
-     return `<div class="dish-frame" ${n ? "inert" : ""}>${img(f.image || "/assets/logo.png", f.image ? f.name : "AGAM Taste of Home", f.image ? "photo" : "placeholder")}<small>${h(info?.[1] || f.groupName || k.name)}</small><h3>${link("/food/" + f.slug, f.name, "")}</h3><p>${h(f.description || info?.[2] || "Explore " + f.name + " on the " + k.name.toLowerCase() + " menu.")}</p>
+     return `<div class="dish-frame" ${n ? "inert" : ""}>${img(f.image || illustration(f.slug) || "/assets/logo.png", f.image ? f.name : "Illustration of " + f.name, f.image || illustration(f.slug) ? "photo" : "placeholder")}<small>${h(info?.[1] || f.groupName || k.name)}</small><h3>${link("/food/" + f.slug, f.name, "")}</h3><p>${h(f.description || info?.[2] || "Explore " + f.name + " on the " + k.name.toLowerCase() + " menu.")}</p>
  ${!f.available ? "Unavailable" : f.enabled && f[mode] > 0 ? `<button data-add="${f.id}">Add · ${money(f[mode])}</button>` : f.catering ? link("/catering/menu?q=" + encodeURIComponent(f.name), "Select for catering →", "chapter-link") : link("/food/" + f.slug, "View details", "chapter-link")}
  </div>`;
    })

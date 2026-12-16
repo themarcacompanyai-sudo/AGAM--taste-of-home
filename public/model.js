@@ -6,7 +6,7 @@ export const defaults = {
     headline: "Every Meal Has a Taste of Home.",
     subtitle:
       "Authentic South Indian flavours, thoughtfully prepared for your everyday moments and special celebrations.",
-    hero: "/assets/agam-south-indian-lunch-thali.webp",
+    hero: "/assets/agam-food-celebration-thali.webp",
     orderButton: "Order Food",
     cateringButton: "Book Catering",
     cateringTitle: "Make Every Celebration Taste Special.",
@@ -19,7 +19,7 @@ export const defaults = {
     cateringText: "Traditional food experiences for every celebration.",
     takeawayImage: "/assets/agam-idli-breakfast.webp",
     deliveryImage: "/assets/agam-masala-dosa.webp",
-    cateringImage: "/assets/agam-south-indian-lunch-thali.webp",
+    cateringImage: "/assets/agam-food-celebration-thali.webp",
   },
   settings: {
     address: "Perumbakkam, Chennai, Tamil Nadu",
