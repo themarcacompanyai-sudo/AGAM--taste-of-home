@@ -1192,3 +1192,66 @@ textarea {
   padding: 14px var(--pad);
   text-align: center;
 }
+
+/* Let the photograph fade into the copy area without stretching the tray. */
+.hero.feast {
+  background: radial-gradient(ellipse at 18% 38%, #193b29, #0c2119 65%);
+}
+.feast::before, .feast::after, .feast .motes, .feast .halo, .feast .sparkle,
+.feast .plate::before, .feast .plate::after, .feast .plate i, .feast .copy::after {
+  display: none;
+}
+.feast .copy {
+  position: relative;
+  z-index: 2;
+}
+.feast .feast-frame {
+  position: absolute;
+  right: -2%;
+  top: 55%;
+  transform: translateY(-50%);
+  width: min(86%, 145svh, 1450px);
+  max-width: none;
+  aspect-ratio: 1672 / 941;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent 12%, black 41%),
+    linear-gradient(transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
+}
+.feast .plate-photo, .feast .feast-frame img {
+  inset: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+@media (max-width: 1050px) {
+  .hero.feast {
+    padding-bottom: 0;
+    gap: 1rem;
+  }
+  .feast .feast-frame {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: min(98vw, 560px);
+    margin: 0;
+    justify-self: center;
+    aspect-ratio: 1.1;
+    mask-image: radial-gradient(ellipse closest-side, black 88%, transparent 100%);
+  }
+  .feast .feast-frame img {
+    object-position: 100% center;
+  }
+  .hero.feast { grid-template-columns: minmax(0, 1fr); }
+}
+.feast .copy { container-type: inline-size; width: 100%; max-width: 660px; margin-inline: auto; }
+.hero.feast h1 { font-size: 13.2cqi; letter-spacing: -.035em; }
+.feast h1 em { display: block; }
+header.home { border: none; }
+header.home .logo { width: clamp(140px, 16vw, 208px); border-radius: 12px; }
+@media (max-width: 1050px) {
+  header.home { height: 90px; margin-bottom: -90px; }
+  .hero.feast { padding-top: 114px; }
+}

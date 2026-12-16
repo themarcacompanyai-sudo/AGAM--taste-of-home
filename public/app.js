@@ -131,7 +131,7 @@ function shell(body) {
     });
   }
 
-  const plate = $(".plate img");
+  const plate = $(".hero:not(.feast) .plate img");
   const scroll = () => {
     $("header").classList.toggle("solid", scrollY > 40);
     if (
@@ -183,8 +183,9 @@ function contact() {
     .join("")}</div>`;
 }
 function hero(event = false) {
+  const feast = !event && c.hero === "/assets/agam-food-celebration-thali.webp";
   const title = event ? c.cateringTitle : c.headline;
-  return `<div class="hero ${event ? "maroon" : ""}"><div class="copy"><small>Perumbakkam &nbsp; · &nbsp; Chennai</small><h1>${h(title).replace("Taste of Home.", "<em>Taste of Home.</em>")}</h1><p>${h(event ? c.cateringText : c.subtitle)}</p><div class="actions">${event ? link("/catering/menu", "Browse menu →", "btn gold") : link("/order-food", c.orderButton + "  →", "btn gold") + link("/catering", c.cateringButton, "btn outline")}</div></div><div class="plate"><img fetchpriority="high" src="${h((event ? c.banner : c.hero) || "/assets/agam-south-indian-lunch-thali.webp")}" alt="${h(db.seo[path]?.alt || (event ? "Dosa with chutneys" : "South Indian lunch thali with rice and accompaniments"))}"><i>✦</i></div></div>`;
+  return `<div class="hero ${event ? "maroon" : feast ? "feast" : ""}"><div class="copy"><small>Perumbakkam &nbsp; · &nbsp; Chennai</small><h1>${h(title).replace("Taste of Home.", "<em>Taste of Home.</em>")}</h1><p>${h(event ? c.cateringText : c.subtitle)}</p><div class="actions">${event ? link("/catering/menu", "Browse menu →", "btn gold") : link("/order-food", c.orderButton + "  →", "btn gold") + link("/catering", c.cateringButton, "btn outline")}</div></div><div class="plate feast-frame"><img fetchpriority="high" src="${h(feast ? "/assets/agam-food-feast.webp" : (event ? c.banner : c.hero) || "/assets/agam-south-indian-lunch-thali.webp")}" alt="${h(db.seo[path]?.alt || (event ? "Dosa with chutneys" : "South Indian lunch thali with rice and accompaniments"))}"><i>✦</i></div></div>`;
 }
 function tile(src, title, text, url) {
   return `<a href="${h(url)}" class="tile">${img(src, title)}<div><h3>${h(title)} ↗</h3>${h(text)}</div></a>`;
