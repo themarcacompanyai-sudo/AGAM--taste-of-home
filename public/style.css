@@ -258,10 +258,11 @@ button.plain,
   align-items: center;
   gap: 18px;
   padding: 0 var(--pad);
-  color: var(--white);
-  background: rgba(16, 41, 27, 0.92);
+  color: var(--ink);
+  background: #fff;
   backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid rgba(245, 215, 122, 0.14);
+  border-bottom: 1px solid rgba(16, 41, 27, 0.08);
+  box-shadow: 0 6px 24px -18px rgba(16, 41, 27, 0.45);
   transition:
     background 0.4s,
     box-shadow 0.4s,
@@ -269,16 +270,13 @@ button.plain,
     padding-top 0.45s var(--ease);
 }
 .site-header.over {
-  background: transparent;
-  border-color: transparent;
-  backdrop-filter: none;
   margin-bottom: calc(var(--head) * -1);
 }
 .site-header.over.solid,
 .site-header.solid {
-  background: rgba(16, 41, 27, 0.94);
+  background: #fff;
   backdrop-filter: blur(14px);
-  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 10px 30px -20px rgba(16, 41, 27, 0.5);
 }
 .logo {
   justify-self: start;
@@ -295,7 +293,6 @@ img[src="/assets/agam-emerald.png"] {
   height: var(--logo-h);
   width: auto;
   max-width: none;
-  aspect-ratio: 3 / 1;
   object-fit: contain;
   display: block;
 }
@@ -322,7 +319,7 @@ img[src="/assets/agam-emerald.png"] {
   letter-spacing: 0.02em;
   padding: 10px 0;
   position: relative;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(32, 33, 28, 0.82);
   transition: color 0.3s;
 }
 .site-nav a::after {
@@ -340,7 +337,7 @@ img[src="/assets/agam-emerald.png"] {
 }
 .site-nav a:hover,
 .site-nav a[aria-current] {
-  color: var(--gold-soft);
+  color: var(--brand);
 }
 .site-nav a:hover::after,
 .site-nav a[aria-current]::after {
@@ -367,7 +364,7 @@ img[src="/assets/agam-emerald.png"] {
   letter-spacing: 0;
 }
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(16, 41, 27, 0.06);
   box-shadow: none;
 }
 .count {
@@ -431,6 +428,11 @@ img[src="/assets/agam-emerald.png"] {
     font: 500 clamp(1.8rem, 7vw, 2.4rem) / 1 var(--serif);
     padding: 16px 0;
     border-bottom: 1px solid rgba(245, 215, 122, 0.14);
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current] {
+    color: var(--gold-soft);
   }
   .site-nav a::after {
     display: none;

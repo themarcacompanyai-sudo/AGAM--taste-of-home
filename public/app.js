@@ -65,7 +65,7 @@ const paymentNote = () =>
 
 function header(over) {
   return `<header class="site-header ${over ? "over" : ""}">
-  <a href="/" class="logo" aria-label="AGAM Taste of Home, home"><img src="/assets/agam-emerald.png" alt="AGAM Taste of Home" width="2172" height="724"></a>
+  <a href="/" class="logo" aria-label="AGAM Taste of Home, home"><img src="/assets/agam-logo-final.png" alt="AGAM Taste of Home" width="1000" height="461"></a>
   <nav class="site-nav" id="site-nav" aria-label="Main">${Object.entries(nav)
     .map(([p, n]) => `<a href="${p}" ${current(p) ? 'aria-current="page"' : ""}>${n}</a>`)
     .join("")}</nav>
