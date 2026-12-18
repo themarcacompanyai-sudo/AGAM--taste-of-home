@@ -58,7 +58,6 @@ export function journey(db) {
       <h2 id="ch${i}">${h(k.storyTitle || title)}</h2>
       <p class="chapter-note">${h(k.storyNote || note)}</p>
       <div class="progress" aria-hidden="true"><i></i></div>
-      <div class="active-dish" aria-live="off"></div>
       <a class="link light chapter-link" href="/menu/${h(k.slug)}">Browse the ${h(k.name)} menu</a>
     </div>
     <div class="zone-centre">
@@ -66,7 +65,7 @@ export function journey(db) {
       <div class="plate-photo"></div>
     </div>
     <div class="zone-right">
-      <div class="dish-photo" aria-hidden="true"></div>
+      <div class="active-dish"></div>
       <div class="chapter-meta"><span class="of">01 / ${pad(items.length)}</span><span>${h(k.name)}</span></div>
       <ul class="dish-index" aria-label="Dishes in this chapter">${items
         .map(
@@ -181,7 +180,6 @@ export function animateJourney(stage, db) {
       steps,
       centre: el.querySelector(".plate-photo"),
       active: el.querySelector(".active-dish"),
-      photo: el.querySelector(".zone-right .dish-photo"),
       count: el.querySelector(".count-label"),
       of: el.querySelector(".of"),
       buttons: Array.from(el.querySelectorAll("[data-step]")),
@@ -204,13 +202,6 @@ export function animateJourney(stage, db) {
     void c.active.offsetWidth;
     c.active.innerHTML = `<small>${pad(i + 1)} · ${h(f.groupName || "")}</small><h3>${h(f.name)}</h3><p>${h(describe(f, step.querySelector("p").textContent))}</p><div class="story-cta">${cta(f)}</div>`;
     c.active.classList.add("swap-in");
-    const next = document.createElement("div");
-    next.innerHTML = media.innerHTML;
-    const old = c.photo.lastElementChild;
-    c.photo.replaceChildren(...(old ? [old] : []), next);
-    old?.querySelector(".tag")?.remove();
-    old?.classList.add("out");
-    if (old) setTimeout(() => old.remove(), 800);
   }
   for (const c of chapters) {
     activate(c, 0);
