@@ -286,9 +286,6 @@ button.plain,
   line-height: 0;
   flex: none;
 }
-img[src="/assets/agam-emerald.png"] {
-  mask: url("/assets/agam-frame.svg") center / contain no-repeat;
-}
 .logo img {
   height: var(--logo-h);
   width: auto;
@@ -1877,6 +1874,9 @@ footer.site-footer {
 }
 .footgrid a.logo {
   display: inline-flex;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 16px;
 }
 .footgrid a:hover {
   color: var(--gold-soft);
@@ -1917,7 +1917,10 @@ footer.site-footer {
   box-sizing: content-box;
   height: var(--logo-h);
   width: auto;
-  aspect-ratio: 3 / 1;
+  aspect-ratio: 1000 / 461;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 16px;
 }
 #intro {
   position: fixed;

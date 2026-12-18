@@ -78,7 +78,7 @@ function header(over) {
 }
 function footer() {
   return `<footer class="site-footer"><div class="footgrid">
-  <div><a class="logo" href="/"><img src="/assets/agam-emerald.png" alt="AGAM Taste of Home" width="2172" height="724" loading="lazy"></a><p class="tagline">Every Meal Has a Taste of Home.</p><p>${h(c.story)}</p></div>
+  <div><a class="logo" href="/"><img src="/assets/agam-logo-final.png" alt="AGAM Taste of Home" width="1000" height="461" loading="lazy"></a><p class="tagline">Every Meal Has a Taste of Home.</p><p>${h(c.story)}</p></div>
   <div><h4>Our kitchen</h4>${[
     ["/order-food", "Order takeaway"],
     ["/catering", "Catering"],

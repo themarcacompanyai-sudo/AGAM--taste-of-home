@@ -94,7 +94,7 @@ export async function admin() {
   if (!pages.includes(page)) page = pages[0] ?? "";
   main.innerHTML = `<div class="a-shell">
   <aside class="a-side" id="aside">
-    <a class="a-brand" href="/admin"><img src="/assets/agam-emerald.png" alt="AGAM Taste of Home" width="2172" height="724"></a>
+    <a class="a-brand" href="/admin"><img src="/assets/agam-logo-final.png" alt="AGAM Taste of Home" width="1000" height="461"></a>
     <nav>${visible
       .map(
         ([t, items]) =>
@@ -118,7 +118,7 @@ export async function admin() {
 }
 function login() {
   main.innerHTML = `<div class="a-login"><form class="a-card" id="login">
-    <img src="/assets/agam-emerald.png" alt="AGAM Taste of Home" width="2172" height="724">
+    <img src="/assets/agam-logo-final.png" alt="AGAM Taste of Home" width="1000" height="461">
     <h1>Staff sign in</h1><p>Use the email and password your AGAM owner set up for you.</p>
     <label>Email<input name="email" type="email" required autocomplete="username"></label>
     <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
