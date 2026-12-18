@@ -2,7 +2,6 @@ import { h, $ } from "./ui.js";
 import { money } from "./model.js";
 import {
   chapterCopy,
-  onPlate,
   slugsFor,
   describe,
   dishMedia,
@@ -64,8 +63,7 @@ export function journey(db) {
     </div>
     <div class="zone-centre">
       <div class="halo"></div>
-      <div class="plate-photo"><img src="${h(k.image)}" alt="${h(k.name)} at AGAM" loading="lazy"></div>
-      <div class="plate-box"></div>
+      <div class="plate-photo"></div>
     </div>
     <div class="zone-right">
       <div class="dish-photo" aria-hidden="true"></div>
@@ -81,7 +79,7 @@ export function journey(db) {
   <div class="steps">${items
     .map(
       (f, n) => `<article data-i="${n}" data-slug="${h(f.slug)}">
-      <div class="dish-photo">${dishMedia(f, f.name, i % 2 ? "maroon" : "green")}</div>
+      <div class="dish-photo">${dishMedia(f, f.name, i % 2 ? "maroon" : "green", true)}</div>
       <small>${pad(n + 1)} · ${h(f.groupName || k.name)}</small>
       <h3>${h(f.name)}</h3>
       <p>${h(describe(f, "Explore " + f.name + " on the " + k.name + " menu."))}</p>
@@ -165,7 +163,7 @@ export async function platterStage(visual = {}) {
       return host;
     },
   };
-  document.documentElement.classList.add("gl-ready");
+  $(".hero-visual")?.classList.add("gl-ready");
   addEventListener("pagehide", () => api.dispose(), { once: true });
   return stage;
 }
@@ -181,8 +179,7 @@ export function animateJourney(stage, db) {
     return {
       el,
       steps,
-      arr: el.dataset.arr,
-      box: el.querySelector(".plate-box"),
+      centre: el.querySelector(".plate-photo"),
       active: el.querySelector(".active-dish"),
       photo: el.querySelector(".zone-right .dish-photo"),
       count: el.querySelector(".count-label"),
@@ -201,25 +198,19 @@ export function animateJourney(stage, db) {
     c.buttons.forEach((b, n) => b.setAttribute("aria-current", n === i));
     c.count.textContent = pad(i + 1);
     c.of.textContent = pad(i + 1) + " / " + pad(c.steps.length);
-    const key = onPlate[c.arr]?.[step.dataset.slug];
-    const lit = !!(stage && key && !stage.api.hasModel);
+    const media = step.querySelector(".dish-photo");
+    c.centre.replaceChildren(media.firstElementChild.cloneNode(true));
     c.active.classList.remove("swap-in");
     void c.active.offsetWidth;
-    c.active.innerHTML = `<small>${pad(i + 1)} · ${h(f.groupName || "")}</small><h3>${h(f.name)}</h3><p>${h(describe(f, step.querySelector("p").textContent))}</p><div class="story-cta">${cta(f)}${lit ? '<span class="on-plate">✦ Highlighted on the platter</span>' : ""}</div>`;
+    c.active.innerHTML = `<small>${pad(i + 1)} · ${h(f.groupName || "")}</small><h3>${h(f.name)}</h3><p>${h(describe(f, step.querySelector("p").textContent))}</p><div class="story-cta">${cta(f)}</div>`;
     c.active.classList.add("swap-in");
-    if (!mobile.matches) {
-      const old = c.photo.firstElementChild;
-      const next = document.createElement("div");
-      next.style.cssText = "position:absolute;inset:0";
-      next.innerHTML = step.querySelector(".dish-photo").innerHTML;
-      next.className = "out";
-      c.photo.append(next);
-      requestAnimationFrame(() => {
-        next.classList.remove("out");
-        old?.classList.add("out");
-        setTimeout(() => old?.remove(), 800);
-      });
-    }
+    const next = document.createElement("div");
+    next.innerHTML = media.innerHTML;
+    const old = c.photo.lastElementChild;
+    c.photo.replaceChildren(...(old ? [old] : []), next);
+    old?.querySelector(".tag")?.remove();
+    old?.classList.add("out");
+    if (old) setTimeout(() => old.remove(), 800);
   }
   for (const c of chapters) {
     activate(c, 0);
@@ -282,25 +273,14 @@ export function animateJourney(stage, db) {
       c.el.style.setProperty("--p", c.progress.toFixed(4));
       if (!mobile.matches && r.top < vh && r.bottom > 0)
         activate(c, Math.min(c.steps.length - 1, Math.floor(c.progress * c.steps.length)));
-      const b = c.box.getBoundingClientRect();
-      const area = Math.max(0, Math.min(b.bottom, vh) - Math.max(b.top, 0)) * 1.3;
-      if (r.top < vh * 0.5 && r.bottom > vh * 0.5 && area > bestArea) {
-        best = { box: c.box, arr: c.arr, p: c.progress, chapter: c };
-        bestArea = area;
-      }
     }
     if (!stage) return;
     if (!best) return stage.api.stop();
     stage.attach(best.box, best.arr);
-    if (best.chapter) {
-      const c = best.chapter;
-      const key = onPlate[c.arr]?.[c.steps[c.index]?.dataset.slug];
-      stage.api.highlight(key || null);
-    } else stage.api.highlight(null);
     if (!stage.still)
       stage.api.setView({
         turn: best.p * Math.PI * 1.1 - 0.4,
-        tilt: best.chapter ? 0.58 + Math.sin(best.p * Math.PI) * 0.28 : 0.62 - best.p * 0.15,
+        tilt: 0.62 - best.p * 0.15,
       });
     if (!document.hidden) stage.api.start();
   }

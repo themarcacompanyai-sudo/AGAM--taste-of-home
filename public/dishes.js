@@ -126,11 +126,12 @@ export const slugsFor = (category) =>
         .map((v) => v.trim().toLowerCase().replace(/\s+/g, "-"))
     : (lineup[category.slug] || "").split(" ").filter(Boolean);
 // Returns markup for a dish visual: uploaded photo, labelled illustration, or designed placeholder.
-export function dishMedia(f, alt, tone = "maroon") {
+export function dishMedia(f, alt, tone = "maroon", showName = false) {
   const src = f.image || f.images?.[0];
-  if (src) return `<img src="${h(src)}" alt="${h(f.alt || alt || f.name)}" loading="lazy">`;
+  const badge = showName ? `<span class="tag">${h(f.name)}</span>` : "";
+  if (src) return `<img src="${h(src)}" alt="${h(f.alt || alt || f.name)}" loading="lazy">${badge}`;
   const art = illustration(f.slug);
   if (art)
-    return `<img src="${art}" alt="Illustration of ${h(f.name)}" width="640" height="640" decoding="async" loading="lazy"><span class="tag">Illustration</span>`;
+    return `<img src="${art}" alt="Illustration of ${h(f.name)}" width="640" height="640" decoding="async" loading="lazy">${badge || '<span class="tag">Illustration</span>'}`;
   return `<div class="art ${tone === "green" ? "green" : ""}" role="img" aria-label="${h(f.name)}: photograph to be added"><b>${h(f.name)}</b><span>AGAM · Photograph coming soon</span></div>`;
 }
